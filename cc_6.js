@@ -26,4 +26,26 @@ const mgr1 = new Manager('Bob', 'Engineering', 5);
 const mgr2 = new Manager('Tim', 'Marketing', 3);
 const mgr3 = new Manager('Sara', 'Sales', 4);
 
+class Company {
+    constructor(name) {
+        this.name = name;
+        this.employees = [];
+    }
+    addEmployee(employee) {
+        this.employees.push(employee);
+    }
+    listEmployees() {
+        return this.employees.map(emp => emp.describe()).join('\n');
+    }
+}
+const myCompany = new Company('Tech Solutions');
+myCompany.addEmployee(emp1);
+myCompany.addEmployee(emp2);
+myCompany.addEmployee(emp3);
+myCompany.addEmployee(mgr1);
+myCompany.addEmployee(mgr2);
+myCompany.addEmployee(mgr3);
+
+console.log(myCompany.listEmployees());
+
 
